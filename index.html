@@ -3,548 +3,444 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Déo-Gratias AKOWANOU · Sites et logiciels sur mesure, Cotonou</title>
-<meta name="description" content="Je construis des sites, des logiciels de gestion et des automatisations qui servent une activité. Akpakpa Kpondéhou, Cotonou, Bénin." />
+<title>Deo-Gratias AKOWANOU, développeur web à Cotonou</title>
+<meta name="description" content="Je construis des produits web pour les téléphones et les connexions du Bénin, et je les mets en production avec l’IA. Logozo, MVD Manager, Mon Pass, site SenseLab." />
 
 <link rel="canonical" href="https://deogratias-akowanou.netlify.app/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fr_FR" />
-<meta property="og:site_name" content="Déo-Gratias AKOWANOU" />
+<meta property="og:site_name" content="Deo-Gratias AKOWANOU" />
 <meta property="og:url" content="https://deogratias-akowanou.netlify.app/" />
-<meta property="og:title" content="Déo-Gratias AKOWANOU · Sites et logiciels sur mesure" />
-<meta property="og:description" content="Je dirige le développement commercial d’une entreprise et j’écris moi-même le code. Cotonou, Bénin." />
+<meta property="og:title" content="Deo-Gratias AKOWANOU, développeur web à Cotonou" />
+<meta property="og:description" content="Des produits web pensés pour le téléphone, la 3G et WhatsApp, conçus et mis en production avec l’IA." />
 <meta property="og:image" content="https://deogratias-akowanou.netlify.app/images/partage.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Panneau peint : Sites et logiciels sur mesure, Déo-Gratias AKOWANOU, Cotonou." />
+<meta property="og:image:alt" content="Deo-Gratias AKOWANOU, développeur web à Cotonou, et deux boutiques Logozo sur téléphone." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#15317A" />
+<meta name="theme-color" content="#121A3A" />
 
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
-<link rel="preload" href="fonts/alfa-slab-one-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/style.css" />
-<script>
-  /* Posé avant le rendu : sans JavaScript, le lettrage s’affiche
-     simplement peint, sans masque et sans attente. */
-  document.documentElement.dataset.anime = 'oui';
-</script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<a class="saut" href="#contact">Aller directement au contact</a>
+<a class="saut" href="#projets">Aller aux projets</a>
 
-<header class="enseigne" id="haut">
+<nav class="barre" aria-label="Sections">
+  <a class="barre__nom" href="#haut">Deo-Gratias AKOWANOU</a>
+  <ul class="barre__liens">
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="barre__progres" aria-hidden="true"></span>
+</nav>
 
-  <h1 class="lettrage">
-    <span class="ligne ligne--un">
-      <span class="mot mot--ombre" aria-hidden="true">Sites &amp; logiciels</span>
-      <span class="mot mot--face">Sites &amp; logiciels</span>
-    </span>
-    <span class="ligne ligne--deux">
-      <span class="mot mot--ombre" aria-hidden="true">sur mesure</span>
-      <span class="mot mot--face">sur mesure</span>
-    </span>
-  </h1>
-
-  <p class="promesse">
-    Je dirige le développement commercial d’une entreprise et j’écris moi-même le code.
-    Je comprends le problème d’argent avant d’ouvrir l’éditeur.
-  </p>
-
-  <p class="signature">Déo-Gratias AKOWANOU <span>·</span> Akpakpa Kpondéhou, Cotonou</p>
-
-  <a class="bande" href="https://wa.me/2290155016669">
-    <span class="bande__mot">WhatsApp</span>
-    <span class="bande__num">+229 01 55 01 66 69</span>
-  </a>
-
-  <div class="enseigne__corps">
-
-    <figure class="plaque">
-      <span class="vis vis--hg" aria-hidden="true"></span>
-      <span class="vis vis--hd" aria-hidden="true"></span>
-      <span class="vis vis--bg" aria-hidden="true"></span>
-      <span class="vis vis--bd" aria-hidden="true"></span>
-      <picture>
-        <source srcset="images/portrait-640.webp" type="image/webp" />
-        <img src="images/portrait-640.jpg" width="640" height="800"
-             alt="Portrait de Déo-Gratias AKOWANOU." decoding="async" />
-      </picture>
-    </figure>
-
-    <div class="offre">
-      <h2 class="titre-offre">Ce que je prends en mon nom</h2>
-      <ul class="lignes">
-        <li>
-          <a href="https://wa.me/2290155016669?text=Bonjour%20D%C3%A9o%2C%20je%20veux%20une%20page%20de%20commande%20WhatsApp%20pour%20ma%20boutique.">
-            <span class="lignes__quoi">Page de commande WhatsApp</span>
-            <span class="lignes__delai">livrée en 5 jours</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://wa.me/2290155016669?text=Bonjour%20D%C3%A9o%2C%20je%20veux%20un%20site%20vitrine%20pour%20mon%20activit%C3%A9.">
-            <span class="lignes__quoi">Site vitrine professionnel</span>
-            <span class="lignes__delai">délai fixé avant de commencer</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://wa.me/2290155016669?text=Bonjour%20D%C3%A9o%2C%20j%27ai%20d%C3%A9j%C3%A0%20un%20site%20et%20je%20voudrais%20le%20reprendre.">
-            <span class="lignes__quoi">Reprise d’un site existant</span>
-            <span class="lignes__delai">diagnostic d’abord, devis ensuite</span>
-          </a>
-        </li>
-      </ul>
-      <p class="renvoi">
-        Un projet d’entreprise plus large, avec une équipe et de la maintenance, je ne le prends
-        pas seul&nbsp;: je le porte avec <b>SenseLab</b>, la société d’ingénierie logicielle que
-        je co-dirige à Cotonou.
-      </p>
-    </div>
-
+<header class="tete" id="haut">
+  <div class="tete__texte">
+    <p class="metier">Développeur web, Cotonou, Bénin</p>
+    <h1 class="nom"><span class="nom__l">Deo-Gratias</span> <span class="nom__l">AKOWANOU</span></h1>
+    <p class="pitch">
+      Je construis des produits web pour les téléphones et les connexions du Bénin. Je les
+      conçois, je décide de leur architecture et je les mets en production. L’IA écrit
+      l’essentiel du code sous ma direction&nbsp;: je l’explique <a href="#methode">plus bas</a>.
+    </p>
+    <ul class="actions">
+      <li><a class="bouton" href="mailto:akowanoudeogratias0@gmail.com">M’écrire un e-mail</a></li>
+      <li><a class="lien-fort" href="https://wa.me/2290155016669">WhatsApp</a></li>
+      <li><a class="lien-fort" href="https://github.com/Deogratias007" rel="noopener">GitHub</a></li>
+    </ul>
   </div>
 
+  <figure class="vitrine">
+    <div class="vitrine__phones">
+      <a class="phone" href="https://outils.logozo.workers.dev/b/maison-awa" rel="noopener"
+         aria-label="Ouvrir la boutique de démonstration Maison Awa">
+        <span class="phone__ecran">
+          <picture>
+            <source srcset="images/logozo-awa-defile.webp" type="image/webp" />
+            <img class="phone__page" src="images/logozo-awa-defile.jpg" width="375" height="1880"
+                 alt="Boutique Logozo Maison Awa : vitrine, présentation de la créatrice, puis catalogue de pagnes, bijoux et sacs." />
+          </picture>
+        </span>
+      </a>
+      <a class="phone phone--decale" href="https://outils.logozo.workers.dev/b/maquis-chez-paul" rel="noopener"
+         aria-label="Ouvrir la boutique de démonstration Maquis Chez Paul">
+        <span class="phone__ecran">
+          <picture>
+            <source srcset="images/logozo-paul-defile.webp" type="image/webp" />
+            <img class="phone__page" src="images/logozo-paul-defile.jpg" width="375" height="1880"
+                 alt="Boutique Logozo Maquis Chez Paul, thème sombre : grillades, présentation, puis menu." />
+          </picture>
+        </span>
+      </a>
+    </div>
+    <figcaption>
+      <b>Logozo</b>, mon produit. Deux boutiques de démonstration, le même code, deux thèmes.
+      Ouvrez <a href="https://outils.logozo.workers.dev/b/maison-awa" rel="noopener">Maison Awa</a>
+      ou <a href="https://outils.logozo.workers.dev/b/maquis-chez-paul" rel="noopener">le Maquis Chez Paul</a>
+      sur votre téléphone.
+    </figcaption>
+  </figure>
 </header>
 
 <main>
 
-  <section class="section" id="travaux">
-    <h2 class="titre">Ce que j’ai construit</h2>
+  <section class="bloc" id="projets" aria-labelledby="t-projets">
+    <h2 class="titre" id="t-projets">Ce que j’ai construit</h2>
     <p class="chapo">
-      Chaque projet porte son statut réel. Un portfolio qui ne montre que le fini ment sur le
-      métier&nbsp;: construire, c’est avoir en permanence des choses en ligne, des choses en
-      chantier et des choses en pause.
+      Quatre projets en service, chacun avec son statut réel, ce que j’ai décidé et pourquoi.
     </p>
 
-    <ol class="realisations">
+    <!-- LOGOZO -->
+    <article class="projet" aria-labelledby="p-logozo">
+      <div class="projet__texte entre-gauche">
+        <p class="statut statut--prod">En production, en vente sur Chariow</p>
+        <h3 class="projet__nom" id="p-logozo">Logozo</h3>
+        <p class="projet__resume">
+          Des boutiques en ligne, des factures et un carnet de commandes pour les vendeurs qui
+          travaillent sur WhatsApp.
+        </p>
+        <p>
+          Au Bénin, beaucoup de commerces vendent uniquement par WhatsApp, sans site et sans
+          outil. Logozo leur donne une boutique qu’ils configurent depuis leur téléphone, et
+          chaque commande arrive toute rédigée sur leur WhatsApp. Je le vends en plusieurs
+          produits sur la plateforme Chariow, payés en Mobile Money. J’ai tout porté seul&nbsp;:
+          le besoin, l’architecture, le code, la mise en ligne et la vente.
+        </p>
 
-      <li class="realisation">
-        <div class="realisation__vue">
-          <div class="diapo" data-diapo data-duree="5200">
-            <span class="etat etat--ligne">En ligne</span>
-            <div class="diapo__cadre">
-              <ul class="diapo__piste">
-                <li class="diapo__vue">
-                  <picture>
-                    <source srcset="images/mvd-bord-1000.webp" type="image/webp" />
-                    <img src="images/mvd-bord-1000.jpg" width="1000" height="433" loading="lazy"
-                         decoding="async" alt="Tableau de bord de la direction générale." />
-                  </picture>
-                  <span class="diapo__nom">Tableau de bord</span>
-                </li>
-                <li class="diapo__vue">
-                  <picture>
-                    <source srcset="images/mvd-decision-1000.webp" type="image/webp" />
-                    <img src="images/mvd-decision-1000.jpg" width="1000" height="431" loading="lazy"
-                         decoding="async" alt="Moteur de décision, alertes et recommandations." />
-                  </picture>
-                  <span class="diapo__nom">Moteur de décision</span>
-                </li>
-                <li class="diapo__vue">
-                  <picture>
-                    <source srcset="images/mvd-stock-1000.webp" type="image/webp" />
-                    <img src="images/mvd-stock-1000.jpg" width="1000" height="433" loading="lazy"
-                         decoding="async" alt="Gestion du stock et des matières premières." />
-                  </picture>
-                  <span class="diapo__nom">Stock et matières</span>
-                </li>
-                <li class="diapo__vue">
-                  <picture>
-                    <source srcset="images/mvd-commercial-1000.webp" type="image/webp" />
-                    <img src="images/mvd-commercial-1000.jpg" width="1000" height="432" loading="lazy"
-                         decoding="async" alt="Centre de commandement du développement commercial." />
-                  </picture>
-                  <span class="diapo__nom">Développement commercial</span>
-                </li>
-                <li class="diapo__vue">
-                  <picture>
-                    <source srcset="images/mvd-connexion-1000.webp" type="image/webp" />
-                    <img src="images/mvd-connexion-1000.jpg" width="1000" height="539" loading="lazy"
-                         decoding="async" alt="Écran de connexion par profil." />
-                  </picture>
-                  <span class="diapo__nom">Accès par profil</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="realisation__dire">
-          <h3>MVD Manager</h3>
-          <p class="realisation__sous">La version aboutie de Charlène Orders</p>
-          <p>
-            D’abord il y a eu <b>Charlène Orders</b>, un logiciel posé sur l’ordinateur de la
-            direction. La directrice générale s’en est servie tous les jours et m’a fait ses
-            retours. Quand la marque a commencé à être connue et que l’activité a grossi, ces
-            retours ne tenaient plus dans l’outil de départ. <b>MVD Manager</b> est né de là&nbsp;:
-            pas une idée, une deuxième version écrite à partir de l’usage réel.
-          </p>
-          <p>
-            Seize modules couvrent toute la maison, des commandes à la cuisine, du stock aux
-            finances, des ambassadeurs au développement commercial. Chacun voit son poste et rien
-            d’autre. <b>208 fichiers, 35 894 lignes</b>, un moteur de calcul qui tient les marges
-            et un moteur de décision qui lève les alertes avant qu’elles coûtent.
-          </p>
-          <p class="outils">React 19 · TypeScript · Tailwind 4 · Zustand · SQLite distribué</p>
-        </div>
-      </li>
-
-      <li class="realisation">
-        <div class="realisation__vue">
-          <figure class="cadre">
-            <span class="etat etat--ligne">En ligne</span>
-            <span class="etat etat--cours">Toujours en chantier</span>
-            <div class="fondu" data-porte>
-              <picture class="fondu__vue">
-                <source srcset="images/senselab-a-1000.webp" type="image/webp" />
-                <img src="images/senselab-a-1000.jpg" width="1000" height="625" loading="lazy"
-                     decoding="async" alt="Page d’accueil du site SenseLab, dont le fond est une vidéo." />
-              </picture>
-              <picture class="fondu__vue" aria-hidden="true">
-                <source srcset="images/senselab-b-1000.webp" type="image/webp" />
-                <img src="images/senselab-b-1000.jpg" width="1000" height="625" loading="lazy" decoding="async" alt="" />
-              </picture>
-              <picture class="fondu__vue" aria-hidden="true">
-                <source srcset="images/senselab-c-1000.webp" type="image/webp" />
-                <img src="images/senselab-c-1000.jpg" width="1000" height="625" loading="lazy" decoding="async" alt="" />
-              </picture>
-            </div>
-          </figure>
-        </div>
-        <div class="realisation__dire">
-          <h3>Site SenseLab</h3>
-          <p class="realisation__sous">La vitrine de la société que je co-dirige</p>
-          <p>
-            En français et en anglais, avec un espace éditorial relié à un gestionnaire de contenu
-            pour que mon associé publie sans me demander. En production, et je continue de le
-            retravailler. C’est le projet sur lequel j’ai le plus mesuré, et les chiffres plus bas
-            en viennent.
-          </p>
-          <p class="outils">Next.js · React · Sanity · bilingue</p>
-        </div>
-      </li>
-
-      <li class="realisation">
-        <div class="realisation__vue">
-          <figure class="cadre">
-            <span class="etat etat--ligne">En ligne</span>
-            <picture>
-              <source srcset="images/gamepass-ticketing-1000.webp" type="image/webp" />
-              <img src="images/gamepass-ticketing-1000.jpg" width="1000" height="573" loading="lazy"
-                   decoding="async" alt="Page de réservation de la billetterie GamePass." />
-            </picture>
-          </figure>
-        </div>
-        <div class="realisation__dire">
-          <h3>GamePass</h3>
-          <p class="realisation__sous">La billetterie d’un vrai événement</p>
-          <p>
-            Réservation, validation des paiements, envoi du billet, code à scanner et contrôle à
-            l’entrée le jour même. C’est le seul de mes projets qui a eu à tenir une porte un soir
-            donné, avec de vraies personnes qui attendaient devant.
-          </p>
-          <p class="outils">React · TypeScript · Google Apps Script</p>
-        </div>
-      </li>
-
-      <li class="realisation">
-        <div class="realisation__vue">
-          <figure class="cadre">
-            <span class="etat etat--local">Hors ligne, livré</span>
-            <picture>
-              <source srcset="images/charlene-orders-1000.webp" type="image/webp" />
-              <img src="images/charlene-orders-1000.jpg" width="1000" height="602" loading="lazy"
-                   decoding="async" alt="Écran d’accueil de Charlène Orders." />
-            </picture>
-          </figure>
-        </div>
-        <div class="realisation__dire">
-          <h3>Charlène Orders</h3>
-          <p class="realisation__sous">Le point de départ de MVD Manager</p>
-          <p>
-            Un logiciel posé sur l’ordinateur de la direction d’une pâtisserie&nbsp;: commandes,
-            paiements, stock, livreurs. Il fonctionne sans connexion, parce que la boutique n’en a
-            pas toujours une. C’est son usage quotidien, et les retours qui sont venus avec, qui
-            ont donné MVD Manager.
-          </p>
-          <p class="outils">Electron · React · base locale</p>
-        </div>
-      </li>
-
-      <li class="realisation">
-        <div class="realisation__vue">
-          <figure class="cadre">
-            <span class="etat etat--local">En local, pas terminé</span>
-            <picture>
-              <source srcset="images/styleafrik-1000.webp" type="image/webp" />
-              <img src="images/styleafrik-1000.jpg" width="1000" height="602" loading="lazy"
-                   decoding="async" alt="Interface de la plateforme StyleAfrik." />
-            </picture>
-          </figure>
-        </div>
-        <div class="realisation__dire">
-          <h3>StyleAfrik</h3>
-          <p class="realisation__sous">Mon mémoire de licence, soutenu</p>
-          <p>
-            Une plateforme reliant les stylistes à leurs clientes&nbsp;: créations, demandes, suivi
-            des commandes. Elle tourne sur ma machine et n’a jamais été mise en ligne. Je le dis
-            plutôt que de laisser croire le contraire.
-          </p>
-          <p class="outils">Analyse métier · modélisation · web</p>
-        </div>
-      </li>
-
-    </ol>
-  </section>
-
-  <section class="section section--creux" id="automatisations">
-    <h2 class="titre">Le travail que la machine peut faire à votre place</h2>
-    <p class="chapo">
-      Dans une petite entreprise, la même personne vend, encaisse, relance et compte. Ce n’est pas
-      un problème de courage, c’est un problème de temps.
-    </p>
-
-    <div class="diapo diapo--texte" data-diapo data-duree="7600">
-      <div class="diapo__cadre">
-        <ul class="diapo__piste">
-
-          <li class="diapo__vue auto">
-            <span class="etat etat--ligne etat--pose">En service</span>
-            <h3>La commande arrive déjà écrite</h3>
-            <p>
-              Votre cliente choisit sur une page, et la commande tombe sur votre WhatsApp, complète
-              et numérotée. Plus de «&nbsp;c’est combien&nbsp;?&nbsp;» répété trente fois par jour,
-              plus de commande perdue au milieu d’une conversation.
-            </p>
-            <p class="auto__gain">Ce que ça vous rend&nbsp;: vos soirées, et les commandes que vous oubliiez.</p>
-          </li>
-
-          <li class="diapo__vue auto">
-            <span class="etat etat--ligne etat--pose">En service</span>
-            <h3>L’alerte avant la rupture, pas après</h3>
-            <p>
-              Le système compare ce qui est commandé à ce qui reste en stock, et vous prévient
-              avant que ça manque, avec ce qu’il faut acheter.
-            </p>
-            <p class="auto__gain">Ce que ça vous rend&nbsp;: les ventes que vous ratez quand il n’y a plus rien.</p>
-          </li>
-
-          <li class="diapo__vue auto">
-            <span class="etat etat--cours etat--pose">Je sais le construire</span>
-            <h3>Le client qui n’a pas payé, relancé sans vous</h3>
-            <p>
-              La liste de ceux qui doivent, et un message qui part tout seul, au bon moment,
-              poliment. C’est là que dort le plus d’argent dans une petite entreprise&nbsp;: pas
-              chez ceux qui refusent de payer, chez ceux que personne n’a relancés.
-            </p>
-            <p class="auto__gain">Ce que ça vous rend&nbsp;: de l’argent déjà gagné, mais jamais encaissé.</p>
-          </li>
-
-          <li class="diapo__vue auto">
-            <span class="etat etat--cours etat--pose">Je sais le construire</span>
-            <h3>Le rapport du lundi matin</h3>
-            <p>
-              Combien vous avez vendu, combien vous avez dépensé, et ce qu’il reste. Envoyé chaque
-              lundi, sans que personne ne compile quoi que ce soit.
-            </p>
-            <p class="auto__gain">Ce que ça vous rend&nbsp;: la demi-journée que vous passiez à faire les comptes.</p>
-          </li>
-
-          <li class="diapo__vue auto">
-            <span class="etat etat--cours etat--pose">Je sais le construire</span>
-            <h3>Le rendez-vous rappelé la veille</h3>
-            <p>
-              Un message automatique la veille, pour les cliniques, les salons, les écoles, les
-              ateliers. Le rendez-vous oublié est le revenu le plus bête à perdre.
-            </p>
-            <p class="auto__gain">Ce que ça vous rend&nbsp;: les places vides de votre journée.</p>
-          </li>
-
-          <li class="diapo__vue auto">
-            <span class="etat etat--cours etat--pose">Je sais le construire</span>
-            <h3>La fiche client qui se remplit toute seule</h3>
-            <p>
-              Chaque commande, chaque demande, chaque appel alimente une base propre. Le jour où
-              vous voulez relancer vos clients, la liste existe déjà.
-            </p>
-            <p class="auto__gain">Ce que ça vous rend&nbsp;: le fichier client que vous n’avez jamais eu le temps de faire.</p>
-          </li>
-
+        <h4>Ce qu’il fait</h4>
+        <ul class="liste">
+          <li>Une boutique par vendeur, à son adresse, servie par un seul Worker depuis la base.</li>
+          <li>Un éditeur sans code&nbsp;: tout se règle depuis le téléphone, et les photos sont compressées dans le navigateur avant l’envoi.</li>
+          <li>Huit thèmes et quatre dispositions, avec un contraste calculé automatiquement pour que le texte reste lisible.</li>
+          <li>Des factures PDF générées dans le navigateur, six modèles, envoyées sur WhatsApp.</li>
+          <li>L’accès par clé de licence&nbsp;: essai de 48&nbsp;heures, nombre d’appareils plafonné, révocation.</li>
+          <li>Un système d’affiliation&nbsp;: liens suivis et calcul des commissions des ambassadeurs.</li>
         </ul>
-      </div>
-    </div>
 
-    <p class="note note--franc">
-      <b>Ce que je ne vais pas vous raconter.</b> Je me forme à l’automatisation en ce moment. Les
-      deux premières de cette liste tournent déjà dans mes projets, vous pouvez les voir plus haut.
-      Les quatre autres, je sais les construire et je ne les ai pas encore vendues. Je préfère vous
-      le dire maintenant que vous le laisser découvrir après.
-    </p>
+        <h4>Pourquoi ces choix</h4>
+        <dl class="choix">
+          <div>
+            <dt>Cloudflare Workers et D1 plutôt qu’un serveur</dt>
+            <dd>Aucun serveur à louer ni à surveiller au démarrage, et les pages partent d’un point proche du visiteur. L’offre gratuite suffit pour lancer.</dd>
+          </div>
+          <div>
+            <dt>JavaScript sans framework</dt>
+            <dd>Des pages légères qui s’ouvrent vite en 3G sur un téléphone d’entrée de gamme, et rien à compiler avant de déployer.</dd>
+          </div>
+          <div>
+            <dt>La commande part sur WhatsApp</dt>
+            <dd>Les vendeurs et leurs clients y sont déjà. Pas de compte à créer, pas d’agrément de paiement à obtenir pour commencer à vendre.</dd>
+          </div>
+          <div>
+            <dt>Le PDF fabriqué dans le navigateur</dt>
+            <dd>Rien à stocker côté serveur, et la facture se crée même quand la connexion faiblit.</dd>
+          </div>
+        </dl>
+
+        <p class="reste">
+          <b>Ce qui reste à faire.</b> Certains réseaux mobiles du Bénin filtrent les adresses
+          en <i>workers.dev</i>&nbsp;: un nom de domaine propre est la prochaine étape.
+        </p>
+        <p class="pile">JavaScript, HTML, CSS, PWA, Cloudflare Workers, D1 (SQLite, neuf tables), jsPDF, Python et Playwright</p>
+      </div>
+
+      <figure class="projet__vue entre-droite">
+        <div class="cadre-phone">
+          <picture>
+            <source srcset="images/logozo-awa-catalogue.webp" type="image/webp" />
+            <img src="images/logozo-awa-catalogue.jpg" width="375" height="844" loading="lazy" decoding="async"
+                 alt="Catalogue de la boutique Maison Awa : recherche, catégories, promotions et stock restant." />
+          </picture>
+        </div>
+        <figcaption>Le catalogue&nbsp;: recherche, catégories, promotions, stock restant.</figcaption>
+      </figure>
+    </article>
+
+    <!-- MVD MANAGER -->
+    <article class="projet projet--inverse" aria-labelledby="p-mvd">
+      <div class="projet__texte entre-droite">
+        <p class="statut">Outil interne, utilisé chaque jour</p>
+        <h3 class="projet__nom" id="p-mvd">MVD Manager</h3>
+        <p class="projet__resume">
+          Le logiciel de gestion de la pâtisserie où je travaille, des commandes à la cuisine et
+          du stock aux finances.
+        </p>
+        <p>
+          Il y a d’abord eu Charlène Orders, un logiciel installé sur l’ordinateur de la
+          direction, qui fonctionnait sans connexion. La direction s’en est servie tous les jours
+          et m’a fait ses retours. Quand l’activité a grandi, l’outil ne suffisait plus. MVD
+          Manager est la deuxième version, écrite à partir de cet usage réel&nbsp;: seize modules,
+          et chaque employé ne voit que ce qui concerne son poste.
+        </p>
+        <h4>Pourquoi ces choix</h4>
+        <dl class="choix">
+          <div>
+            <dt>Des accès séparés par rôle</dt>
+            <dd>La caisse, la cuisine et la direction n’ont pas besoin des mêmes écrans, et certaines données, comme les marges, ne regardent pas tout le monde.</dd>
+          </div>
+          <div>
+            <dt>Des alertes calculées, pas seulement des tableaux</dt>
+            <dd>Le logiciel compare les commandes au stock et prévient avant la rupture. La direction n’a pas le temps de deviner à partir de chiffres.</dd>
+          </div>
+        </dl>
+        <p class="reste">
+          <b>Pas de démonstration publique.</b> L’application contient les vraies données de
+          l’entreprise, les captures sont floutées.
+        </p>
+        <p class="pile">React 19, TypeScript, Tailwind CSS, Zustand, Node.js et Express, SQLite</p>
+      </div>
+
+      <figure class="projet__vue projet__vue--pile entre-gauche">
+        <div class="ecran">
+          <picture>
+            <source srcset="images/mvd-bord-1000.webp" type="image/webp" />
+            <img src="images/mvd-bord-1000.jpg" width="1000" height="433" loading="lazy" decoding="async"
+                 alt="Tableau de bord de la direction, données sensibles floutées." />
+          </picture>
+        </div>
+        <div class="ecran ecran--decale">
+          <picture>
+            <source srcset="images/mvd-decision-1000.webp" type="image/webp" />
+            <img src="images/mvd-decision-1000.jpg" width="1000" height="431" loading="lazy" decoding="async"
+                 alt="Moteur de décision : alertes et recommandations." />
+          </picture>
+        </div>
+        <figcaption>Le tableau de bord de la direction, puis les alertes et recommandations. Données floutées.</figcaption>
+      </figure>
+    </article>
+
+    <!-- MON PASS -->
+    <article class="projet" aria-labelledby="p-monpass">
+      <div class="projet__texte entre-gauche">
+        <p class="statut statut--prod">Première version en service</p>
+        <h3 class="projet__nom" id="p-monpass">Mon Pass</h3>
+        <p class="projet__resume">
+          Une billetterie en ligne pour les organisateurs d’événements, avec paiement Mobile
+          Money et contrôle à l’entrée.
+        </p>
+        <p>
+          Elle vend en ce moment les billets de la Nuit d’Horreurs d’Event House, le
+          12&nbsp;décembre 2026. L’organisateur avait une date, alors j’ai livré une première
+          version complète à temps, et je continue de la construire. Elle remplace GamePass, ma
+          première billetterie, qui tenait sur Google Apps Script.
+        </p>
+        <ul class="liste">
+          <li>Réservation en ligne et paiement Mobile Money, avec vérification que l’argent est bien arrivé.</li>
+          <li>Un billet électronique avec un code QR signé, contrôlé par un scanner à l’entrée.</li>
+          <li>Un code par promoteur, pour suivre qui a vendu quoi et calculer ses commissions.</li>
+          <li>Un tableau de bord des ventes pour l’organisateur.</li>
+        </ul>
+        <h4>Pourquoi ces choix</h4>
+        <dl class="choix">
+          <div>
+            <dt>Supabase, avec les règles d’accès dans la base</dt>
+            <dd>Les droits sont vérifiés par PostgreSQL lui-même. Quelqu’un qui contourne l’interface ne lit toujours pas ce qui ne le regarde pas.</dd>
+          </div>
+          <div>
+            <dt>Un code QR signé</dt>
+            <dd>Un billet copié, modifié ou inventé est refusé au scan, parce que la signature ne correspond plus.</dd>
+          </div>
+        </dl>
+        <p class="pile">React, TypeScript, Supabase (PostgreSQL, sécurité au niveau des lignes, authentification), Netlify</p>
+        <p class="voir"><a href="https://eventhouse-nuit-horreurs.netlify.app" rel="noopener">Voir la billetterie en ligne</a></p>
+      </div>
+
+      <figure class="projet__vue entre-droite">
+        <div class="cadre-phone">
+          <picture>
+            <source srcset="images/monpass-reserver.webp" type="image/webp" />
+            <img src="images/monpass-reserver.jpg" width="390" height="844" loading="lazy" decoding="async"
+                 alt="Écran de réservation : nombre de billets, coordonnées, code promoteur et total." />
+          </picture>
+        </div>
+        <figcaption>La réservation, avec le champ du code promoteur.</figcaption>
+      </figure>
+    </article>
+
+    <!-- SITE SENSELAB -->
+    <article class="projet projet--inverse" aria-labelledby="p-senselab">
+      <div class="projet__texte entre-droite">
+        <p class="statut statut--prod">En production</p>
+        <h3 class="projet__nom" id="p-senselab">Site SenseLab</h3>
+        <p class="projet__resume">
+          Le site de la société de développement logiciel que j’ai cofondée, en français et en
+          anglais.
+        </p>
+        <p>
+          Les articles se publient depuis un gestionnaire de contenu, pour que mon associé écrive
+          sans passer par moi. C’est le projet sur lequel j’ai le plus mesuré, dans le
+          navigateur, avant et après mon travail.
+        </p>
+        <dl class="mesures">
+          <div>
+            <dt>Poids de la page d’accueil</dt>
+            <dd><b>8&nbsp;257&nbsp;Ko</b> devenus <b>1&nbsp;989&nbsp;Ko</b></dd>
+          </div>
+          <div>
+            <dt>Premier affichage, en local</dt>
+            <dd><b>3,5&nbsp;s</b> devenues <b>0,74&nbsp;s</b></dd>
+          </div>
+          <div>
+            <dt>En production, téléphone en 4G bridée</dt>
+            <dd><b>1,27&nbsp;s</b></dd>
+          </div>
+        </dl>
+        <p class="pile">Next.js 16, React 19, Sanity, Vercel</p>
+        <p class="voir"><a href="https://sense-lab-two.vercel.app" rel="noopener">Voir le site</a></p>
+      </div>
+
+      <figure class="projet__vue entre-gauche">
+        <div class="ecran">
+          <picture>
+            <source srcset="images/senselab-a-1000.webp" type="image/webp" />
+            <img src="images/senselab-a-1000.jpg" width="1000" height="625" loading="lazy" decoding="async"
+                 alt="Page d’accueil du site SenseLab." />
+          </picture>
+        </div>
+      </figure>
+    </article>
+
+    <div class="aussi">
+      <h3>Aussi sur l’établi</h3>
+      <dl>
+        <div>
+          <dt>Charlène Orders</dt>
+          <dd>Le logiciel hors connexion qui a précédé MVD Manager. Electron et React. Livré, puis remplacé.</dd>
+        </div>
+        <div>
+          <dt>StyleAfrik</dt>
+          <dd>Mon mémoire de licence&nbsp;: une plateforme reliant stylistes, clientes et livreurs. Laravel, React Native, MySQL. Elle tourne sur ma machine et n’a jamais été mise en ligne.</dd>
+        </div>
+        <div>
+          <dt>Ayixo</dt>
+          <dd>Un assistant qui propose quoi répondre dans les messages difficiles et explique pourquoi. L’interface et le moteur sont testés, le projet est en pause.</dd>
+        </div>
+      </dl>
+    </div>
   </section>
 
-  <section class="section" id="chantier">
-    <h2 class="titre">Ce que je lance en ce moment</h2>
-    <p class="chapo">
-      Ce que personne ne montre jamais, et qui dit pourtant le plus de choses sur quelqu’un&nbsp;:
-      ce qu’il a sur l’établi. Rien de ce qui suit n’est terminé. Tout existe déjà.
-    </p>
-
-    <ol class="chantiers">
-
-      <li class="chantier">
-        <figure class="cadre">
-          <span class="etat etat--cours">En cours</span>
+  <section class="bloc bloc--methode" id="methode" aria-labelledby="t-methode">
+    <div class="methode">
+      <div class="methode__tete">
+        <h2 class="titre" id="t-methode">Comment je travaille</h2>
+        <p class="aveu">Je code avec l’IA, et je préfère le dire tout de suite.</p>
+        <p>
+          Sur tous les projets de cette page, Claude Code a écrit l’essentiel du code. Mon
+          travail est ailleurs, et il est réel. Il suit toujours le même chemin&nbsp;:
+        </p>
+        <figure class="portrait">
           <picture>
-            <source srcset="images/pack-fetes-1000.webp" type="image/webp" />
-            <img src="images/pack-fetes-1000.jpg" width="1000" height="625" loading="lazy"
-                 decoding="async" alt="Page de commande du Pack Fêtes, boutique de démonstration." />
+            <source srcset="images/portrait-640.webp" type="image/webp" />
+            <img src="images/portrait-640.jpg" width="640" height="800" loading="lazy" decoding="async"
+                 alt="Portrait de Deo-Gratias AKOWANOU." />
           </picture>
         </figure>
-        <h3>Pack Fêtes</h3>
+      </div>
+
+      <ol class="etapes">
+        <li>
+          <h3>Décider</h3>
+          <p>Je pars du problème de la personne qui va utiliser l’outil, et je décide de ce qu’on construit et de ce qu’on laisse de côté.</p>
+        </li>
+        <li>
+          <h3>Choisir</h3>
+          <p>Je choisis l’architecture et les outils, et je dois pouvoir expliquer chaque choix. C’est pour ça que chaque projet dit pourquoi.</p>
+        </li>
+        <li>
+          <h3>Relire</h3>
+          <p>Je découpe le travail, je relis ce qui est produit, et je refuse ce qui ne tient pas.</p>
+        </li>
+        <li>
+          <h3>Vérifier</h3>
+          <p>Je teste dans un vrai navigateur, sur téléphone, et je mesure&nbsp;: poids des pages, temps d’affichage, lisibilité.</p>
+        </li>
+      </ol>
+
+      <div class="apprends">
+        <h3>Ce que j’apprends en ce moment</h3>
         <p>
-          La page de commande qui envoie tout sur le WhatsApp de la boutique, sans autorisation à
-          demander et sans coût par message. Démonstration testée de bout en bout.
+          Lire et corriger du code plus vite sans assistance, écrire des tests automatisés, mieux
+          comprendre la sécurité des applications web, et travailler dans une équipe où le code
+          est relu. C’est ce que je cherche auprès de développeurs plus expérimentés que moi.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="outils" aria-labelledby="t-outils">
+    <h2 class="titre" id="t-outils">Ce que j’utilise</h2>
+    <dl class="outils">
+      <div><dt>Langages</dt><dd>JavaScript, TypeScript, HTML, CSS, SQL, PHP, Python</dd></div>
+      <div><dt>Interfaces</dt><dd>React, Next.js, Tailwind CSS, applications installables (PWA)</dd></div>
+      <div><dt>Serveur et données</dt><dd>Cloudflare Workers, Node.js et Express, Supabase, PostgreSQL, SQLite et D1, MySQL, Laravel</dd></div>
+      <div><dt>Mobile et bureau</dt><dd>React Native, Electron</dd></div>
+      <div><dt>Outils</dt><dd>Git, Claude Code, Playwright, Wrangler, Vercel, Netlify, Figma</dd></div>
+    </dl>
+  </section>
+
+  <section class="bloc" id="parcours" aria-labelledby="t-parcours">
+    <h2 class="titre" id="t-parcours">Parcours</h2>
+    <ol class="parcours">
+      <li>
+        <p class="parcours__date">Depuis octobre 2026</p>
+        <h3 class="parcours__quoi">Membre du collectif Ayinù Créa</h3>
+        <p>Un collectif créatif de Cotonou, qui réunit des créateurs de plusieurs disciplines. J’en suis le développeur&nbsp;: avant même son lancement officiel, j’ai construit la billetterie de la Game Party, son premier projet, avec billets à code QR envoyés automatiquement et contrôle à l’entrée. Ce qui m’y retient&nbsp;: donner aux jeunes talents créatifs du Bénin la visibilité et la structure qui leur manquent.</p>
       </li>
-
-      <li class="chantier">
-        <figure class="cadre">
-          <span class="etat etat--pause">En pause</span>
-          <div class="porte" data-porte>
-            <picture>
-              <source srcset="images/ayixo-dedans-1000.webp" type="image/webp" />
-              <img src="images/ayixo-dedans-1000.jpg" width="1000" height="562" loading="lazy"
-                   decoding="async" alt="Ayixo, écran d’accueil et aperçu de l’intérieur." />
-            </picture>
-            <span class="porte__battant porte__battant--g" aria-hidden="true"></span>
-            <span class="porte__battant porte__battant--d" aria-hidden="true"></span>
-            <span class="porte__doigt" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11" />
-                <path d="M12 11V4.5a1.5 1.5 0 0 1 3 0V11" />
-                <path d="M15 11V6.5a1.5 1.5 0 0 1 3 0V13" />
-                <path d="M9 11V9.5a1.5 1.5 0 0 0-3 0v4.2c0 3.4 2.4 6.3 5.7 6.3h1.6a5 5 0 0 0 5-5V13" />
-              </svg>
-            </span>
-          </div>
-        </figure>
-        <h3>Ayixo</h3>
-        <p>
-          Il y a des messages qu’on écrit dix fois et qu’on n’envoie jamais. Reprendre contact
-          après des mois de silence, répondre à un client fâché, demander à être payé sans se
-          fâcher. Ayixo lit la situation et propose quoi répondre, puis explique pourquoi ça
-          marche. Du fon <i>ayi</i>, le cœur, et <i>xó</i>, la parole.
-        </p>
-        <p>
-          L’interface existe, le moteur est écrit et testé. Je l’ai mis en pause pour me
-          concentrer sur ce qui rapporte maintenant. Savoir arrêter fait partie du métier, mais
-          je n’ai jamais su si le problème était le mien ou celui de tout le monde.
-        </p>
-
-        <div class="voix">
-          <p class="voix__question">Est-ce que je devrais le finir&nbsp;?</p>
-          <p class="voix__dire">
-            Si ce problème vous parle, dites-le-moi. Si plusieurs personnes le demandent, je le
-            reprends, et vous serez prévenu le jour où il sort.
-          </p>
-          <a class="voix__bouton"
-             href="https://wa.me/2290155016669?text=Bonjour%20D%C3%A9o%2C%20je%20viens%20de%20voir%20Ayixo%20sur%20votre%20site.%20Finissez-le%2C%20%C3%A7a%20m%27int%C3%A9resse.">
-            Oui, finis&#8209;le
-          </a>
-        </div>
+      <li>
+        <p class="parcours__date">Août à septembre 2026</p>
+        <h3 class="parcours__quoi">Déploiement et support chez Bioservice</h3>
+        <p>Je n’ai pas écrit ce logiciel de gestion. J’ai assuré sa mise en service dans toute l’entreprise&nbsp;: la collecte des données sur le terrain, puis la formation des employés, en binôme avec un collègue. Quand un problème survient, c’est encore moi qui me déplace.</p>
       </li>
-
-      <li class="chantier chantier--annonce">
-        <span class="etat etat--venir">À venir</span>
-        <h3>Le répondeur WhatsApp</h3>
-        <p>
-          Un robot qui répond seul aux questions courantes d’une boutique. Étude faite, construction
-          en janvier. On ne touche jamais au numéro d’une commerçante pendant son mois le plus
-          chargé.
-        </p>
+      <li>
+        <p class="parcours__date">Depuis juillet 2026</p>
+        <h3 class="parcours__quoi">Cofondateur de SenseLab</h3>
+        <p>Une société de développement logiciel à Cotonou. Nous sommes deux, et elle démarre.</p>
       </li>
-
+      <li>
+        <p class="parcours__date">Mon Ventre D’Abord, depuis mai 2026</p>
+        <h3 class="parcours__quoi">Responsable Développement Informatique &amp; Solutions Numériques</h3>
+        <p>Une pâtisserie de Cotonou. J’y suis entré par le développement commercial. Aujourd’hui je conçois et maintiens ses applications de gestion, dont MVD Manager, j’automatise les tâches administratives, je fais évoluer la boutique en ligne et j’accompagne la direction sur ses projets numériques.</p>
+      </li>
+      <li>
+        <p class="parcours__date">2023 à 2026</p>
+        <h3 class="parcours__quoi">Licence en systèmes informatiques et logiciels</h3>
+        <p>UATM GASA Formation, Cotonou. Mémoire soutenu sur StyleAfrik.</p>
+      </li>
+      <li>
+        <p class="parcours__date">2025, deux mois</p>
+        <h3 class="parcours__quoi">Stage à la Loterie Nationale du Bénin</h3>
+        <p>Département informatique&nbsp;: support aux utilisateurs et découverte d’un système d’information.</p>
+      </li>
     </ol>
   </section>
 
-  <section class="section section--mesure" id="mesure">
-    <h2 class="titre">Ce que j’ai mesuré</h2>
-    <p class="chapo">
-      Je ne mets en avant qu’une seule preuve chiffrée, celle-ci. Elle vient du site SenseLab,
-      relevée dans le navigateur avant et après mon travail, sur le site construit et non sur une
-      page de test. Tout ce que je ne peux pas mesurer, je ne l’écris pas.
-    </p>
-
-    <dl class="mesures">
-      <div>
-        <dt>Poids de la page d’accueil</dt>
-        <dd><b>8 257</b> Ko <i>devenus</i> <b>1 989</b> Ko</dd>
-      </div>
-      <div>
-        <dt>Premier affichage, en local</dt>
-        <dd><b>3,5</b> s <i>devenues</i> <b>0,74</b> s</dd>
-      </div>
-      <div>
-        <dt>En production, sur un téléphone en 4G bridée</dt>
-        <dd><b>1,27</b> s</dd>
-      </div>
-    </dl>
-
+  <section class="bloc bloc--contact" id="contact" aria-labelledby="t-contact">
+    <h2 class="titre titre--grand" id="t-contact">M’écrire</h2>
+    <p class="contact__dire">Pour une mission, un stage, ou simplement un avis sur mon travail.</p>
+    <p class="contact__mail"><a href="mailto:akowanoudeogratias0@gmail.com">akowanoudeogratias0<wbr>@gmail.com</a></p>
+    <ul class="actions">
+      <li><a class="lien-fort" href="https://wa.me/2290155016669">WhatsApp, +229 01 55 01 66 69</a></li>
+      <li><a class="lien-fort" href="https://github.com/Deogratias007" rel="noopener">GitHub</a></li>
+    </ul>
     <p class="note">
-      Pourquoi j’insiste là-dessus&nbsp;: ici, un visiteur paie sa connexion. Une page lourde n’est
-      pas un défaut technique, c’est un client qui ferme l’onglet avant d’avoir vu votre offre.
+      Mon GitHub public ne montre que des exercices de formation. Le code de Logozo et de MVD
+      Manager est privé&nbsp;: l’un est un produit vendu, l’autre contient les données d’une
+      entreprise.
     </p>
-  </section>
-
-  <section class="section" id="atelier">
-    <h2 class="titre">D’où je viens</h2>
-    <ul class="parcours">
-      <li>
-        <span class="parcours__quoi">Licence en Systèmes Informatiques et Logiciels</span>
-        <span class="parcours__ou">Mémoire soutenu sur la plateforme StyleAfrik</span>
-      </li>
-      <li>
-        <span class="parcours__quoi">Co-fondateur, Directeur des Opérations et du Développement Commercial</span>
-        <span class="parcours__ou">SenseLab, ingénierie logicielle, Cotonou</span>
-      </li>
-      <li>
-        <span class="parcours__quoi">Directeur du Développement Commercial</span>
-        <span class="parcours__ou">Mon Ventre D’Abord, pâtisserie</span>
-      </li>
-      <li>
-        <span class="parcours__quoi">Stage, systèmes d’information et support</span>
-        <span class="parcours__ou">Loterie Nationale du Bénin</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section section--contact" id="contact">
-    <h2 class="titre">Parlons-en</h2>
-    <p class="chapo">
-      Dites-moi ce qui ne va pas aujourd’hui dans votre activité. Si je ne suis pas la bonne
-      personne, je vous le dirai, et je vous dirai qui l’est.
-    </p>
-
-    <a class="bande bande--bas" href="https://wa.me/2290155016669">
-      <span class="bande__mot">WhatsApp</span>
-      <span class="bande__num">+229 01 55 01 66 69</span>
-    </a>
-
-    <ul class="autres">
-      <li><a href="mailto:akowanoudeogratias0@gmail.com">akowanoudeogratias0@gmail.com</a></li>
-      <li><a href="https://github.com/Deogratias007" rel="noopener">github.com/Deogratias007</a></li>
-      <li>Akpakpa Kpondéhou, Cotonou, Bénin</li>
-    </ul>
   </section>
 
 </main>
 
 <footer class="pied">
-  <p>Déo-Gratias AKOWANOU · Cotonou, Bénin · <span id="annee">2026</span></p>
+  <p>Deo-Gratias AKOWANOU, Cotonou, <span id="annee">2026</span></p>
+  <p class="pied__poids" id="poids" hidden></p>
 </footer>
-
-<a class="rappel" href="https://wa.me/2290155016669" hidden>Écrire sur WhatsApp</a>
 
 <script src="js/main.js" defer></script>
 </body>

@@ -1,244 +1,114 @@
-/* ============================================================
-   Déo-Gratias AKOWANOU · la devanture peinte
+/* Portfolio de Deo-Gratias AKOWANOU.
+   Sans dépendance. Tout le contenu reste lisible sans ce script. */
 
-   Le site reste lisible sans ce fichier : les diapos affichent
-   alors leur première vue, et rien n’est caché.
-   ============================================================ */
+(function () {
+  'use strict';
 
-const douceur = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ------------------------------------------------------------
-   LA DIAPO
-   Un cadre fixe, les vues passent une par une, avec le temps de
-   lire. Le témoin se remplit pour qu’on comprenne qu’il faut
-   attendre, et tout s’arrête dès qu’on survole ou qu’on touche.
------------------------------------------------------------- */
+  var annee = document.getElementById('annee');
+  if (annee) annee.textContent = new Date().getFullYear();
 
-const FLECHE_G = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>';
-const FLECHE_D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>';
+  /* ---- Les téléphones : la boutique défile comme sous un doigt ---- */
 
-document.querySelectorAll('[data-diapo]').forEach((diapo) => {
-  const piste = diapo.querySelector('.diapo__piste');
-  if (!piste) return;
+  function regler(page) {
+    var ecran = page.closest('.phone__ecran');
+    if (!ecran || !page.naturalHeight) return;
+    var course = page.offsetHeight - ecran.clientHeight;
+    if (course <= 0) return;
+    page.style.setProperty('--course', course + 'px');
+    // Une vitesse de lecture tranquille, quelle que soit la taille de l’écran.
+    page.style.setProperty('--duree', Math.max(14, Math.round(course / 38)) + 's');
+    page.classList.add('defile');
+  }
 
-  const vues = Array.from(piste.children);
-  if (vues.length < 2) return;
-
-  const duree = Number(diapo.dataset.duree) || 6000;
-  diapo.style.setProperty('--duree', duree + 'ms');
-
-  const cadre = diapo.querySelector('.diapo__cadre');
-  cadre.setAttribute('aria-roledescription', 'diaporama');
-  vues.forEach((vue, i) => {
-    vue.setAttribute('aria-roledescription', 'vue');
-    vue.setAttribute('aria-label', (i + 1) + ' sur ' + vues.length);
-  });
-
-  /* La barre de commande est construite ici : sans JavaScript elle
-     n’aurait aucun sens, puisque rien ne pourrait avancer. */
-  const barre = document.createElement('div');
-  barre.className = 'diapo__barre';
-
-  const precedent = document.createElement('button');
-  precedent.type = 'button';
-  precedent.className = 'diapo__fleche';
-  precedent.innerHTML = FLECHE_G;
-  precedent.setAttribute('aria-label', 'Vue précédente');
-
-  const suivant = document.createElement('button');
-  suivant.type = 'button';
-  suivant.className = 'diapo__fleche';
-  suivant.innerHTML = FLECHE_D;
-  suivant.setAttribute('aria-label', 'Vue suivante');
-
-  const temoins = document.createElement('ul');
-  temoins.className = 'diapo__temoins';
-
-  const boutons = vues.map((vue, i) => {
-    const li = document.createElement('li');
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'diapo__temoin';
-    b.setAttribute('aria-label', 'Aller à la vue ' + (i + 1));
-    b.addEventListener('click', () => aller(i, true));
-    li.appendChild(b);
-    temoins.appendChild(li);
-    return b;
-  });
-
-  barre.append(precedent, temoins, suivant);
-  diapo.appendChild(barre);
-
-  let index = 0;
-  let minuteur = null;
-
-  function montrer() {
-    piste.style.transform = 'translate3d(' + (-index * 100) + '%, 0, 0)';
-    vues.forEach((vue, i) => {
-      vue.toggleAttribute('inert', i !== index);
-      vue.setAttribute('aria-hidden', String(i !== index));
+  var pages = document.querySelectorAll('.phone__page');
+  if (!reduit) {
+    pages.forEach(function (page) {
+      if (page.complete) regler(page);
+      else page.addEventListener('load', function () { regler(page); });
     });
-    boutons.forEach((b, i) => {
-      if (i === index) b.setAttribute('aria-current', 'true');
-      else b.removeAttribute('aria-current');
+    var minuterie;
+    window.addEventListener('resize', function () {
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { pages.forEach(regler); }, 200);
     });
   }
 
-  function programmer() {
-    clearTimeout(minuteur);
-    if (douceur.matches) return;
-    minuteur = setTimeout(() => aller(index + 1, false), duree);
-  }
+  /* ---- Les projets entrent par la gauche et par la droite ---- */
 
-  function aller(cible, parLaMain) {
-    index = (cible + vues.length) % vues.length;
-    montrer();
-    if (parLaMain) {
-      /* Relancer l’animation du témoin : on la retire puis on la remet. */
-      diapo.classList.remove('diapo--anime');
-      void diapo.offsetWidth;
-      diapo.classList.add('diapo--anime');
-    }
-    programmer();
-  }
-
-  precedent.addEventListener('click', () => aller(index - 1, true));
-  suivant.addEventListener('click', () => aller(index + 1, true));
-
-  /* On s’arrête dès que quelqu’un regarde vraiment. */
-  const pause = (oui) => {
-    diapo.dataset.pause = oui ? 'oui' : 'non';
-    if (oui) clearTimeout(minuteur);
-    else programmer();
-  };
-  diapo.addEventListener('mouseenter', () => pause(true));
-  diapo.addEventListener('mouseleave', () => pause(false));
-  diapo.addEventListener('focusin', () => pause(true));
-  diapo.addEventListener('focusout', () => pause(false));
-
-  /* Le doigt : on fait glisser la vue comme sur une tablette. */
-  let departX = null;
-  cadre.addEventListener('touchstart', (e) => { departX = e.touches[0].clientX; pause(true); }, { passive: true });
-  cadre.addEventListener('touchend', (e) => {
-    if (departX === null) return;
-    const ecart = e.changedTouches[0].clientX - departX;
-    if (Math.abs(ecart) > 40) aller(index + (ecart < 0 ? 1 : -1), true);
-    departX = null;
-    pause(false);
-  }, { passive: true });
-
-  /* Les flèches du clavier, quand la barre a le focus. */
-  barre.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); aller(index - 1, true); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); aller(index + 1, true); }
-  });
-
-  /* Le chargement différé ne voit jamais arriver une vue décalée
-     horizontalement : on demande ses images dès que la diapo approche. */
-  const demander = () => diapo.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
-
-  montrer();
-
-  if ('IntersectionObserver' in window) {
-    const eveil = new IntersectionObserver((entrees, obs) => {
-      entrees.forEach((e) => {
-        if (!e.isIntersecting) return;
-        demander();
-        diapo.classList.add('diapo--anime');
-        programmer();
-        obs.disconnect();
+  var entrees = document.querySelectorAll('.entre-gauche, .entre-droite');
+  if ('IntersectionObserver' in window && !reduit) {
+    var guet = new IntersectionObserver(function (vus) {
+      vus.forEach(function (vu) {
+        if (vu.isIntersecting) {
+          vu.target.classList.add('visible');
+          guet.unobserve(vu.target);
+        }
       });
-    }, { rootMargin: '400px 0px' });
-    eveil.observe(diapo);
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    entrees.forEach(function (el) { guet.observe(el); });
   } else {
-    demander();
-    diapo.classList.add('diapo--anime');
-    programmer();
+    entrees.forEach(function (el) { el.classList.add('visible'); });
   }
-});
 
-/* ------------------------------------------------------------
-   LE LETTRAGE
-   Le panneau se peint en deux passes, la lettre puis son ombre.
-   Il se repeint quand on revient en haut : l’enseigne est vivante,
-   mais on ne la voit refaire son geste que si on remonte la voir.
------------------------------------------------------------- */
+  /* ---- Barre de progression, section en cours, frise du parcours ---- */
 
-const lettrage = document.querySelector('.lettrage');
+  var barre = document.querySelector('.barre__progres');
+  var liens = Array.prototype.slice.call(document.querySelectorAll('.barre__liens a'));
+  var sections = liens.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var parcours = document.querySelector('.parcours');
+  var attente = false;
 
-if (lettrage) {
-  const peindre = () => lettrage.setAttribute('data-peint', 'oui');
-  const effacer = () => lettrage.removeAttribute('data-peint');
+  function suivre() {
+    attente = false;
+    var haut = window.scrollY;
+    var vue = window.innerHeight;
+    var total = document.documentElement.scrollHeight - vue;
 
-  if ('IntersectionObserver' in window && !douceur.matches) {
-    const pinceau = new IntersectionObserver(
-      (entrees) => entrees.forEach((e) => (e.isIntersecting ? peindre() : effacer())),
-      { threshold: 0.35 }
-    );
-    pinceau.observe(lettrage);
-    /* Filet de sécurité : le lettrage ne reste jamais invisible. */
-    setTimeout(peindre, 2500);
-  } else {
-    peindre();
-  }
-}
+    if (barre) barre.style.setProperty('--p', total > 0 ? (haut / total).toFixed(4) : 0);
 
-/* ------------------------------------------------------------
-   LA PORTE D’AYIXO
-   On ne la fait jouer que lorsqu’elle est à l’écran : une boucle
-   qui tourne dans le vide coûte de la batterie pour rien.
------------------------------------------------------------- */
-
-document.querySelectorAll('[data-porte]').forEach((porte) => {
-  if (!('IntersectionObserver' in window)) { porte.dataset.joue = 'oui'; return; }
-  const oeil = new IntersectionObserver(
-    (entrees) => entrees.forEach((e) => { porte.dataset.joue = e.isIntersecting ? 'oui' : 'non'; }),
-    { rootMargin: '120px 0px', threshold: 0 }
-  );
-  oeil.observe(porte);
-});
-
-/* ------------------------------------------------------------
-   LES TAMPONS DE STATUT
-   Ils se posent quand leur liste arrive à l’écran, une seule fois.
------------------------------------------------------------- */
-
-const listes = document.querySelectorAll('.realisations, .chantiers');
-
-if (listes.length && 'IntersectionObserver' in window && !douceur.matches) {
-  const poser = (liste) => liste.setAttribute('data-pose', 'oui');
-  listes.forEach((liste) => liste.setAttribute('data-pose', 'non'));
-
-  const tampon = new IntersectionObserver((entrees, obs) => {
-    entrees.forEach((e) => {
-      if (!e.isIntersecting) return;
-      poser(e.target);
-      obs.unobserve(e.target);
+    var courant = -1;
+    sections.forEach(function (s, i) {
+      if (s && s.getBoundingClientRect().top < vue * 0.4) courant = i;
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+    liens.forEach(function (a, i) {
+      if (i === courant) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
 
-  listes.forEach((liste) => tampon.observe(liste));
+    if (parcours && !reduit) {
+      var r = parcours.getBoundingClientRect();
+      var fait = (vue * 0.65 - r.top) / r.height;
+      parcours.style.setProperty('--trace', Math.min(1, Math.max(0, fait)).toFixed(3));
+    }
+  }
 
-  /* Filet de sécurité : un statut est une information, pas une décoration.
-     Rien ne doit rester invisible si l’observateur ne répond pas. */
-  setTimeout(() => listes.forEach(poser), 3000);
-}
+  window.addEventListener('scroll', function () {
+    if (!attente) { attente = true; requestAnimationFrame(suivre); }
+  }, { passive: true });
+  suivre();
 
-/* ------------------------------------------------------------
-   L’ANNÉE ET LA PLAQUE DE RAPPEL
------------------------------------------------------------- */
+  /* ---- Ce que le navigateur du visiteur a chargé pour arriver en bas ---- */
 
-const annee = document.getElementById('annee');
-if (annee) annee.textContent = new Date().getFullYear();
+  var poids = document.getElementById('poids');
+  var pied = document.querySelector('.pied');
 
-const rappel = document.querySelector('.rappel');
-const enseigne = document.querySelector('.enseigne');
+  function peser() {
+    if (!window.performance || !performance.getEntriesByType) return;
+    var octets = 0;
+    performance.getEntriesByType('navigation').concat(performance.getEntriesByType('resource'))
+      .forEach(function (e) { octets += e.encodedBodySize || 0; });
+    if (!octets) return;
+    poids.textContent = 'Pour arriver jusqu’ici, votre navigateur a chargé ' +
+      Math.round(octets / 1024) + ' Ko.';
+    poids.hidden = false;
+  }
 
-if (rappel && enseigne && 'IntersectionObserver' in window) {
-  rappel.hidden = false;
-  const veille = new IntersectionObserver(
-    (entrees) => rappel.classList.toggle('visible', !entrees[0].isIntersecting),
-    { rootMargin: '-140px 0px 0px 0px', threshold: 0 }
-  );
-  veille.observe(enseigne);
-}
+  if (poids && pied && 'IntersectionObserver' in window) {
+    var guetPied = new IntersectionObserver(function (vus) {
+      if (vus[0].isIntersecting) { peser(); guetPied.disconnect(); }
+    });
+    guetPied.observe(pied);
+  }
+})();

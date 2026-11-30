@@ -1,43 +1,45 @@
-# Portfolio — Déo-Gratias AKOWANOU
+# Portfolio de Deo-Gratias AKOWANOU
 
-Portfolio personnel de Déo-Gratias AKOWANOU, développeur web orienté solutions et assisté par IA, basé à Cotonou.
+Mon portfolio de développeur, en ligne sur
+[deogratias-akowanou.netlify.app](https://deogratias-akowanou.netlify.app).
 
-## Positionnement
+Je suis développeur web à Cotonou, au Bénin. Les projets présentés (Logozo,
+MVD Manager, Mon Pass, le site SenseLab) sont décrits sur la page avec leur
+statut réel, les choix techniques et ce qui reste à faire.
 
-Le site met en avant un profil jeune diplômé, sérieux et opérationnel :
+## Choix techniques
 
-- développement web et applications métier ;
-- analyse des besoins et conception de solutions concrètes ;
-- utilisation intelligente de l'IA comme copilote de travail ;
-- projets orientés impact local et livraison rapide.
+- **HTML, CSS et JavaScript sans framework ni étape de compilation.** Une page
+  de présentation n'a pas besoin de plus, et elle s'ouvre vite sur un téléphone
+  en connexion lente.
+- **Une seule police, Archivo, auto-hébergée.** Version variable réduite aux
+  caractères du français et aux plages de graisse et de largeur utilisées
+  (52 Ko). Le nom s'élargit au chargement en animant l'axe de largeur.
+- **Les captures sont de vraies pages en production**, prises avec Playwright,
+  en WebP avec une version JPEG de secours, chargées seulement à l'approche.
+- **Les animations respectent `prefers-reduced-motion`**, et tout le contenu
+  reste lisible sans JavaScript.
+- **Le pied de page affiche ce que le navigateur du visiteur a réellement
+  chargé**, mesuré avec l'API Performance.
 
 ## Structure
 
 ```text
-portfolio-deo/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── main.js
-├── images/
-│   ├── profile.jpeg
-│   ├── styleafrik.png
-│   ├── charlene-orders.png
-│   └── gamepass-ticketing.png
-└── README.md
+index.html        la page
+css/style.css     la mise en forme
+js/main.js        défilement des téléphones, apparitions, progression, poids
+fonts/            Archivo, sous-ensemble variable
+images/           captures, portrait, icône, image de partage
 ```
 
-## Lancement local
+## Lancer en local
 
-Avec WAMP, placer le dossier dans `C:/wamp64/www/`, démarrer WAMP, puis ouvrir :
-
-```text
-http://localhost/portfolio-deo/
+```bash
+python -m http.server 8000
 ```
 
-Le site est statique et ne nécessite aucune dépendance Node ou PHP pour l'affichage.
+Puis ouvrir `http://localhost:8000`.
 
-## Déploiement
+## Mise en ligne
 
-Le projet peut être déployé directement sur GitHub Pages, Netlify ou tout hébergement statique compatible HTML/CSS/JS.
+Netlify publie automatiquement chaque envoi sur la branche `main`.
