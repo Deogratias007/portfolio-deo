@@ -10,8 +10,8 @@ statut réel, les choix techniques et ce qui reste à faire.
 ## Choix techniques
 
 - **HTML, CSS et JavaScript sans framework ni étape de compilation.** Une page
-  de présentation n'a pas besoin de plus, et elle s'ouvre vite sur un téléphone
-  en connexion lente.
+  de présentation n'a pas besoin de plus, et elle s'ouvre vite sur n'importe
+  quel téléphone.
 - **Une seule police, Archivo, auto-hébergée.** Version variable réduite aux
   caractères du français et aux plages de graisse et de largeur utilisées
   (52 Ko). Le nom s'élargit au chargement en animant l'axe de largeur.
